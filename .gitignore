@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+.coverage
+.env
+.env.*
+!.env.example
+runs/
+*.private.*

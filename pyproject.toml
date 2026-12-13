@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling>=1.26,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "roleplay-harness"
+version = "0.1.0"
+description = "Let a person or coding agent play the model inside a running agent application."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Omni Wellness"}]
+keywords = ["agents", "evaluation", "roleplay", "testing"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Operating System :: POSIX",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Software Development :: Testing",
+]
+dependencies = []
+
+[project.scripts]
+roleplay = "roleplay_harness.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/omni-wellness/roleplay-harness"
+Issues = "https://github.com/omni-wellness/roleplay-harness/issues"
+
+[dependency-groups]
+dev = ["ruff>=0.14,<1", "openai>=2,<3"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/roleplay_harness"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/", "tests/", "docs/", "README.md", "LICENSE", "CONTRIBUTING.md", "SECURITY.md", "CHANGELOG.md", "pyproject.toml", "uv.lock"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

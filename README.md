@@ -4,16 +4,20 @@
   <img src="docs/project.jpg" width="280" alt="A black geometric character with blue eyes against a bright pink background.">
 </p>
 
-**Play the model inside a running agent application.**
+**Debug your agent harness without spending on model API calls.**
 
-The application sends its real instructions, conversation, and available tools to
-a local relay. A person or coding agent reads that request and chooses a tool call
-or a text answer. The application executes the tool and sends back its output.
-Repeat until the task ends.
+When an agent gets stuck, take the model's place and step through the real
+application. Read the instructions, conversation, and available tools, choose a
+tool call or text answer, and inspect what happens next. The application keeps
+executing its own tools and returning their actual output.
 
-This lets you investigate an agent's instructions and tools by taking its place.
-It grew out of roleplay evaluations of a working agent application; the reusable
-relay is packaged here without that application's source, data, or infrastructure.
+Use it to investigate missing context, confusing instructions, broken tool
+results, and failures in the execution loop without paying for repeated model
+calls. Each request and reply is retained so you can follow where the task went
+wrong.
+
+Supply the replies yourself for zero model API spend. You can also use a coding
+agent as the roleplayer; an AI roleplayer or paid tools still have their own costs.
 
 ```text
 your application → model request → relay → roleplayer

@@ -5,13 +5,13 @@ build-backend = "hatchling.build"
 [project]
 name = "roleplay-harness"
 version = "0.1.0"
-description = "Let a person or coding agent play the model inside a running agent application."
+description = "Debug agent harnesses without model API spend by supplying the model's replies."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{name = "Omni Wellness"}]
-keywords = ["agents", "evaluation", "roleplay", "testing"]
+keywords = ["agents", "debugging", "evaluation", "roleplay", "testing"]
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Operating System :: POSIX",

@@ -7,6 +7,7 @@ import signal
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from socketserver import TCPServer
 
 from .relay import Relay, RelayError, Stopped, WaitTimeout, _write, seconds
 
@@ -213,7 +214,15 @@ def make_server(relay: Relay, *, port: int = 0, timeout: float = 3600) -> Thread
                 )
                 self.send_json(status, {"error": {"message": str(exc), "type": "roleplay_error"}})
 
-    server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    class LoopbackServer(ThreadingHTTPServer):
+        def server_bind(self):
+            # HTTPServer resolves its own name during bind. The first macOS CI
+            # run stalled before provider.json; local evaluation needs no DNS.
+            TCPServer.server_bind(self)
+            self.server_name = "127.0.0.1"
+            self.server_port = self.server_address[1]
+
+    server = LoopbackServer(("127.0.0.1", port), Handler)
     server.daemon_threads = True
     return server
 

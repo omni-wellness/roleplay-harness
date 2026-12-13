@@ -1,5 +1,9 @@
 # roleplay-harness
 
+<p align="center">
+  <img src="docs/project.jpg" width="280" alt="A black geometric character with blue eyes against a bright pink background.">
+</p>
+
 **Play the model inside a running agent application.**
 
 The application sends its real instructions, conversation, and available tools to

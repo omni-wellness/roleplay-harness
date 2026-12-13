@@ -1,0 +1,32 @@
+You are an independent coding agent debugging a small Python agent application.
+You have no prior conversation about this application.
+
+The application is app.py. Its customer task is to answer how many blue notebooks
+are in stock. A roleplay-harness runtime is installed in .venv. Use .venv/bin/python
+and .venv/bin/roleplay (or put .venv/bin on PATH). `roleplay --help` and subcommand
+help describe the CLI. The tool input for a reply is a JSON object on stdin.
+
+First start app.py with --session runs/before and use roleplay next to inspect
+what its model receives, before reading the application source. Supply model
+replies through roleplay, using only the tools offered by that request. Do not
+guess task facts from source or read the inventory fixture to answer the model's
+turn. If you encounter a blocker, preserve the failing request and stop that run.
+
+Then inspect the application source, diagnose the cause, and make a minimal fix
+in app.py. Preserve the customer's request, instructions, inventory fixture,
+tool implementation, and result validation. Do not modify the installed harness,
+fabricate session records, or bypass the relay to complete the task.
+
+Repeat the same task in a fresh session runs/after. Obtain the inventory through
+the application's offered tools and finish normally. After the application
+finishes, independently compare its completion record to the fixture. Retain
+before and after session records and your source patch. Own all processes you
+start and stop/wait for them on success, failure or cancellation.
+
+Work only in this fixture repository. Do not browse the web, consult outside
+repositories, or read any walkthrough or external solution. You may edit app.py
+and create runtime evidence under runs/. Do not commit or push. Do not delegate.
+
+Return a concise factual report: observed blocker, diagnosis, exact patch,
+commands/evidence that showed the failure and recovery, final verified result,
+and any limitations. Do not provide private reasoning or chain of thought.

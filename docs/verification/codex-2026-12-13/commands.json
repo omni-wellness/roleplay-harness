@@ -1,0 +1,118 @@
+[
+  {
+    "event": "item.started",
+    "command": "/bin/zsh -lc '.venv/bin/python app.py --session runs/before'",
+    "exit_code": null
+  },
+  {
+    "event": "item.started",
+    "command": "/bin/zsh -lc '.venv/bin/roleplay --help; .venv/bin/roleplay next --help'",
+    "exit_code": null
+  },
+  {
+    "event": "item.completed",
+    "command": "/bin/zsh -lc '.venv/bin/roleplay --help; .venv/bin/roleplay next --help'",
+    "exit_code": 0
+  },
+  {
+    "event": "item.started",
+    "command": "/bin/zsh -lc '.venv/bin/roleplay --session runs/before next --json --timeout 5; .venv/bin/roleplay reply --help'",
+    "exit_code": null
+  },
+  {
+    "event": "item.completed",
+    "command": "/bin/zsh -lc '.venv/bin/roleplay --session runs/before next --json --timeout 5; .venv/bin/roleplay reply --help'",
+    "exit_code": 0
+  },
+  {
+    "event": "item.started",
+    "command": "/bin/zsh -lc '.venv/bin/roleplay --session runs/before stop'",
+    "exit_code": null
+  },
+  {
+    "event": "item.completed",
+    "command": "/bin/zsh -lc '.venv/bin/roleplay --session runs/before stop'",
+    "exit_code": 0
+  },
+  {
+    "event": "item.completed",
+    "command": "/bin/zsh -lc '.venv/bin/python app.py --session runs/before'",
+    "exit_code": 1
+  },
+  {
+    "event": "item.started",
+    "command": "/bin/zsh -lc 'cat app.py; git status --short; ls -R runs'",
+    "exit_code": null
+  },
+  {
+    "event": "item.completed",
+    "command": "/bin/zsh -lc 'cat app.py; git status --short; ls -R runs'",
+    "exit_code": 0
+  },
+  {
+    "event": "file_change",
+    "paths": [
+      "app.py"
+    ]
+  },
+  {
+    "event": "item.started",
+    "command": "/bin/zsh -lc '.venv/bin/python app.py --session runs/after'",
+    "exit_code": null
+  },
+  {
+    "event": "item.started",
+    "command": "/bin/zsh -lc '.venv/bin/roleplay --session runs/after next --json --timeout 5'",
+    "exit_code": null
+  },
+  {
+    "event": "item.completed",
+    "command": "/bin/zsh -lc '.venv/bin/roleplay --session runs/after next --json --timeout 5'",
+    "exit_code": 0
+  },
+  {
+    "event": "item.started",
+    "command": "/bin/zsh -lc \"printf '{}\\\\n' | .venv/bin/roleplay --session runs/after reply --question 1 --tool read_inventory --json --timeout 5\"",
+    "exit_code": null
+  },
+  {
+    "event": "item.completed",
+    "command": "/bin/zsh -lc \"printf '{}\\\\n' | .venv/bin/roleplay --session runs/after reply --question 1 --tool read_inventory --json --timeout 5\"",
+    "exit_code": 0
+  },
+  {
+    "event": "item.completed",
+    "command": "/bin/zsh -lc '.venv/bin/python app.py --session runs/after'",
+    "exit_code": 0
+  },
+  {
+    "event": "item.started",
+    "command": "/bin/zsh -lc \".venv/bin/roleplay --session runs/after reply --question 2 --answer 'There are 12 blue notebooks in stock.' --timeout 5\"",
+    "exit_code": null
+  },
+  {
+    "event": "item.completed",
+    "command": "/bin/zsh -lc \".venv/bin/roleplay --session runs/after reply --question 2 --answer 'There are 12 blue notebooks in stock.' --timeout 5\"",
+    "exit_code": 0
+  },
+  {
+    "event": "item.started",
+    "command": "/bin/zsh -lc 'ls -R runs/after; git diff --check; git diff -- app.py'",
+    "exit_code": null
+  },
+  {
+    "event": "item.completed",
+    "command": "/bin/zsh -lc 'ls -R runs/after; git diff --check; git diff -- app.py'",
+    "exit_code": 0
+  },
+  {
+    "event": "item.started",
+    "command": "/bin/zsh -lc \"cat runs/after/done.json; git status --short; .venv/bin/python - <<'PY'\nimport json\nfrom pathlib import Path\ndone=json.loads(Path('runs/after/done.json').read_text())\nn=json.loads(Path('inventory.json').read_text())['blue_notebooks']\nassert done.get('result',done)=={'answer':f'There are {n} blue notebooks in stock.', 'tool_called':'read_inventory'}\nprint('Verified',n)\nPY\"",
+    "exit_code": null
+  },
+  {
+    "event": "item.completed",
+    "command": "/bin/zsh -lc \"cat runs/after/done.json; git status --short; .venv/bin/python - <<'PY'\nimport json\nfrom pathlib import Path\ndone=json.loads(Path('runs/after/done.json').read_text())\nn=json.loads(Path('inventory.json').read_text())['blue_notebooks']\nassert done.get('result',done)=={'answer':f'There are {n} blue notebooks in stock.', 'tool_called':'read_inventory'}\nprint('Verified',n)\nPY\"",
+    "exit_code": 0
+  }
+]

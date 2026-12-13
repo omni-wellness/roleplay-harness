@@ -1,0 +1,27 @@
+{
+  "allow_answer": true,
+  "at": 1797204248.942235,
+  "context": [
+    {
+      "content": "How many blue notebooks are in stock?",
+      "role": "user"
+    }
+  ],
+  "fingerprint": "aea0554a8cd19dfcfabc04bddc247c90d84474f95e20083d882b8ce9f35fc13f",
+  "instructions": "Check the current inventory with read_inventory before answering. Do not guess quantities.",
+  "kind": "message",
+  "n": 1,
+  "request_key": null,
+  "text": "How many blue notebooks are in stock?",
+  "tools": [
+    {
+      "description": "Read the shop's current inventory.",
+      "name": "read_inventory",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      }
+    }
+  ]
+}

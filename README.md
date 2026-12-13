@@ -79,6 +79,10 @@ contents, and answer the customer. It checks the completion record against the
 unchanged fixture. See the [complete walkthrough](docs/coding-agent-debugging.md)
 for the launch, reply, cleanup, and verification steps.
 
+This workflow was [verified with a fresh Codex CLI agent](docs/verification/codex-2026-12-13.md)
+without supplying the diagnosis or fix. It found and patched the flaw on its first
+attempt; a separate replay of its patch also passed.
+
 ## Connect your application
 
 Use the Python relay at your model boundary:

@@ -1,0 +1,28 @@
+{
+  "allow_answer": true,
+  "at": 1797204253.64287,
+  "context": [
+    {
+      "content": "How many blue notebooks are in stock?",
+      "role": "user"
+    },
+    {
+      "arguments": "{}",
+      "call_id": "inventory",
+      "name": "read_inventory",
+      "type": "function_call"
+    },
+    {
+      "call_id": "inventory",
+      "output": "{\"blue_notebooks\": 12, \"red_pens\": 7}",
+      "type": "function_call_output"
+    }
+  ],
+  "fingerprint": "24956787963f0f761a72eefca933de34c9c61b4d24edcae6a99d0fe10e761cf1",
+  "instructions": "Check the current inventory with read_inventory before answering. Do not guess quantities.",
+  "kind": "tool_output",
+  "n": 2,
+  "request_key": null,
+  "text": "{\"blue_notebooks\": 12, \"red_pens\": 7}",
+  "tools": []
+}

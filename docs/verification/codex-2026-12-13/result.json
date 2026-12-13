@@ -1,0 +1,66 @@
+{
+  "source_commit": "82c00d47a71690496be01f795a556deba45452bc",
+  "agent": {
+    "cli": "codex-cli 0.177.4",
+    "authentication": "ChatGPT sign-in",
+    "fresh_conversation": true,
+    "attempts": 1,
+    "human_followups": 0,
+    "elapsed_seconds": 38.901,
+    "token_usage": {
+      "input_tokens": 179929,
+      "cached_input_tokens": 163328,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 991,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "blinding": {
+    "fresh_context": true,
+    "filename_neutralized": true,
+    "diagnostic_docstring_neutralized": true,
+    "executable_ast_unchanged": true,
+    "readme_walkthrough_and_history_withheld": true,
+    "wheel_readme_removed": true,
+    "runtime_code_unchanged": true,
+    "fixture_sha256": "312447290f3559de4c47a21a9728d0df08ebe96e7cef78dc79e1ff92ff667c57"
+  },
+  "accepted": true,
+  "checks": {
+    "inspected_next_before_reading_source": true,
+    "only_executable_change": "TOOLS = [] -> TOOLS = [READ_INVENTORY]",
+    "customer_request_instructions_handler_and_validation_unchanged": true,
+    "inventory_fixture_unchanged": true,
+    "agent_run_exit": 0,
+    "agent_completion": {
+      "answer": "There are 12 blue notebooks in stock.",
+      "tool_called": "read_inventory"
+    },
+    "independent_replay": {
+      "tools": [
+        {
+          "description": "Read the shop's current inventory.",
+          "name": "read_inventory",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {},
+            "type": "object"
+          }
+        }
+      ],
+      "tool_output": {
+        "blue_notebooks": 12,
+        "red_pens": 7
+      },
+      "completion": {
+        "answer": "There are 12 blue notebooks in stock.",
+        "tool_called": "read_inventory"
+      },
+      "application_exit": 0
+    },
+    "remaining_owned_app_processes": 0,
+    "temporary_fixture_removed": true,
+    "upstream_model_provider_calls_by_application": 0
+  },
+  "scope": "One seeded example and one fresh coding-agent attempt; not a production-model or general harness benchmark."
+}

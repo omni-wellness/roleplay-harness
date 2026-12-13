@@ -1,0 +1,11 @@
+--- app.before.py
++++ app.after.py
+@@ -19,7 +19,7 @@
+     "parameters": {"type": "object", "properties": {}, "additionalProperties": False},
+ }
+ 
+-TOOLS = []
++TOOLS = [READ_INVENTORY]
+ 
+ 
+ def main() -> int:

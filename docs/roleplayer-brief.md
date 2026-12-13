@@ -1,5 +1,8 @@
 # Roleplayer brief
 
+This brief is for a blind evaluation without source access. For a coding agent
+that diagnoses and patches the application, use the [debugging task](coding-agent-debugging.md).
+
 You are supplying the model's replies for a running application. Your tool choices
 are sent back to the application, which executes them and returns what happened.
 

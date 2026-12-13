@@ -4,33 +4,33 @@
   <img src="docs/project.jpg" width="280" alt="A black geometric character with blue eyes against a bright pink background.">
 </p>
 
-**Debug your agent harness without spending on model API calls.**
+**Let a coding agent step inside your agent's model boundary to debug and optimize its harness.**
 
-When an agent gets stuck, take the model's place and step through the real
-application. Read the instructions, conversation, and available tools, choose a
-tool call or text answer, and inspect what happens next. The application keeps
-executing its own tools and returning their actual output.
+Give your coding agent the actual instructions, context, and tools your
+application sends to its model. It chooses replies while the application executes
+its own tools, sees where the task gets stuck or repeats work, then inspects and
+patches the repository. Run the same task again to verify the fix.
 
-Use it to investigate missing context, confusing instructions, broken tool
-results, and failures in the execution loop without paying for repeated model
-calls. Each request and reply is retained so you can follow where the task went
-wrong.
+Use it to find missing context, confusing instructions, broken tool results, and
+unnecessary steps in the execution loop. Each request and reply is retained for
+the agent's diagnosis and your review.
 
-Supply the replies yourself for zero model API spend. You can also use a coding
-agent as the roleplayer; an AI roleplayer or paid tools still have their own costs.
+The relay makes no upstream model API calls. Your coding agent uses its usual
+plan or provider, and paid tools retain their own costs. You can also supply
+replies yourself for zero model API spend.
 
 ```text
-your application → model request → relay → roleplayer
+your application → model request → relay → coding agent
        ↑                                     │
        └──── chosen tool call or answer ──────┘
-       │
-       └── executes its tool → next model request
+
+observe a flaw → stop → patch the application → rerun and verify
 ```
 
 Python 3.10+ on Linux or macOS. No runtime dependencies, API key, Docker, or paid
 model call is needed for the included demo.
 
-## Try it
+## Try it with your coding agent
 
 Install from a checkout:
 
@@ -40,25 +40,44 @@ python3 -m venv .venv
 python -m pip install .
 ```
 
-In one terminal, start the example application:
+Open this checkout in your coding agent and give it this task:
 
-```sh
-roleplay --session runs/demo demo
+```text
+Read docs/coding-agent-debugging.md. Debug examples/missing_tool.py by
+stepping into its model boundary with roleplay-harness.
+
+Inspect what the model receives, identify the harness flaw, stop the run,
+and patch the application. Keep the task and inventory fixture unchanged.
+Restart with a fresh session, complete the task through its tools, and
+independently verify the result. Report the flaw, patch, and before/after evidence.
 ```
 
-In another terminal, using the same environment and working directory:
+The bundled example has a tool that exists in the application but is missing
+from its model request. The agent's first inspection exposes the mismatch:
 
 ```sh
-roleplay --session runs/demo next
-printf '%s\n' '{}' | roleplay --session runs/demo reply --question 1 --tool read_inventory
-roleplay --session runs/demo reply --question 2 --answer 'There are 12 blue notebooks in stock.'
+roleplay --session runs/before next --json
 ```
 
-The tool reads an inventory file. The final quantity is checked against that file
-and the result is saved to `runs/demo/result.json`. This check only establishes
-that the answer mentions the expected number; it is not a general answer judge.
-Use a fresh directory for another run. `Ctrl-C` or `roleplay --session runs/demo stop`
-stops waiting callers. Artifacts remain available for inspection.
+```json
+{
+  "instructions": "Check the current inventory with read_inventory before answering. Do not guess quantities.",
+  "tools": []
+}
+```
+
+After stopping that run, it inspects `examples/missing_tool.py` and patches the
+tool catalog:
+
+```diff
+-TOOLS = []
++TOOLS = [READ_INVENTORY]
+```
+
+On the next run, the agent can call `read_inventory`, receive the actual file
+contents, and answer the customer. It checks the completion record against the
+unchanged fixture. See the [complete walkthrough](docs/coding-agent-debugging.md)
+for the launch, reply, cleanup, and verification steps.
 
 ## Connect your application
 
@@ -116,7 +135,7 @@ The SDK is optional and is installed by your application, not the relay. This
 provider implements a [documented subset](docs/integration.md) of Responses,
 including function calls and SSE. It is not a replacement for the entire API.
 
-## Working as the roleplayer
+## Using the relay
 
 - Read the instructions, message, tool definitions, and full context shown by
   `next`. They are the application's actual model request, not an evaluator's hint.
@@ -130,9 +149,30 @@ including function calls and SSE. It is not a replacement for the entire API.
 - Follow your existing operating constraints. The roleplay does not grant access
   to other files, services, or actions.
 
-Give a coding agent the [roleplayer brief](docs/roleplayer-brief.md) and the CLI,
-without giving it the evaluator's expected answers. Keep fixture truth and independent
-verification separate from the model-visible conversation.
+For repository diagnosis and repair, use the [coding-agent debugging task](docs/coding-agent-debugging.md).
+For a blind evaluation without source access, use the [roleplayer brief](docs/roleplayer-brief.md)
+and keep expected answers outside the model-visible conversation.
+
+## Try it manually
+
+You can also act as the model yourself. Start the inventory demo in one terminal:
+
+```sh
+roleplay --session runs/demo demo
+```
+
+In another terminal using the same environment and working directory:
+
+```sh
+roleplay --session runs/demo next
+printf '%s\n' '{}' | roleplay --session runs/demo reply --question 1 --tool read_inventory
+roleplay --session runs/demo reply --question 2 --answer 'There are 12 blue notebooks in stock.'
+```
+
+The tool reads an inventory file. The demo checks whether the answer mentions the
+expected quantity and saves `runs/demo/result.json`; this is not a general answer
+judge. Use a fresh directory for another run. `Ctrl-C` or
+`roleplay --session runs/demo stop` stops waiting callers and retains artifacts.
 
 ## Evidence and limits
 

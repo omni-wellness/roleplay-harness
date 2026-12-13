@@ -98,7 +98,8 @@ session prints its marker and exits with code 0. A valid reply can be accepted
 before its subsequent wait times out: do not resubmit it; call `next` again.
 
 When the application finishes, call `finish(result)`. Use `stop()` for cancellation
-and in cleanup to wake callers. The CLI server handles SIGINT/SIGTERM, stops relay
+and in cleanup to wake callers. Cleanup with `stop()` preserves a recorded completion.
+The CLI server handles SIGINT/SIGTERM, stops relay
 waits, closes its socket, and retains artifacts. It does not resume old sessions.
 After an uncatchable process kill, inspect the owning process before marking an
 abandoned session stopped; start the next experiment in a fresh directory.

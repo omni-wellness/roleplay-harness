@@ -243,7 +243,11 @@ def serve(relay: Relay, *, port: int = 0, timeout: float = 3600) -> None:
     worker = threading.Thread(target=server.serve_forever, daemon=True)
     worker.start()
     try:
-        while not stopping.is_set() and not (relay.path / "stop.json").exists():
+        while (
+            not stopping.is_set()
+            and not (relay.path / "stop.json").exists()
+            and not (relay.path / "done.json").exists()
+        ):
             time.sleep(0.1)
     finally:
         relay.stop()

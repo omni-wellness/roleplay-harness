@@ -238,7 +238,9 @@ class Relay:
 
     def stop(self) -> None:
         with self._locked():
-            _write(self.path / "stop.json", {"at": time.time()})
+            # Owner cleanup runs on success too; preserve an explicit completion.
+            if not (self.path / "done.json").exists():
+                _write(self.path / "stop.json", {"at": time.time()})
 
     def finish(self, result: Any = None) -> None:
         with self._locked():

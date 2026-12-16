@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Replay the beginning of a completed session with `roleplay branch` and supply
+  alternative replies to a fresh application.
+- Record independent observations with `record_readback` and evaluate JSON
+  policies with `roleplay check`. Missing evidence produces an inconclusive result.
+- Demonstrate a refund approval defect and its repair in a local SQLite application.
+- Run bounded TLA+ checks, five negative controls and CLI comparisons in CI.
+
 ## 0.1.0
 
 - Extract the model-roleplay file relay into an independent Python package.

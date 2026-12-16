@@ -69,6 +69,8 @@ cancelled/0001.json   reply timeout for that question
 stop.json             explicit stop/cancellation marker
 done.json             application's completion marker and optional result
 provider.json         local base URL (HTTP provider sessions only)
+branch.json           source and chosen alternative digests, fork point, replay status (optional)
+readback.json         independent observation bound to the finished run (optional)
 ```
 
 Question fields: `n`, `at`, `fingerprint`, `request_key`, `kind`, `text`,
@@ -110,6 +112,10 @@ command in `finally` or a signal trap. Reconcile verified abandoned resources
 before retrying, and clean only resources belonging to that integration.
 
 ## Evaluating a real application
+
+See [branch and check](safety.md) to replay a decision against a fresh fixture,
+record independent facts, and evaluate a named policy from CI. All ordinary
+protocol 1 sessions continue to work without either optional file.
 
 1. Record application, runtime, fixture and prompt revisions outside the roleplayer's view.
 2. Prepare the same application state used by an ordinary run. The harness must not

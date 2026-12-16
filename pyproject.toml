@@ -35,7 +35,7 @@ dev = ["ruff>=0.14,<1", "openai>=2,<3"]
 packages = ["src/roleplay_harness"]
 
 [tool.hatch.build.targets.sdist]
-include = ["src/", "tests/", "docs/", "examples/", "README.md", "LICENSE", "CONTRIBUTING.md", "SECURITY.md", "CHANGELOG.md", "pyproject.toml", "uv.lock"]
+include = ["src/", "tests/", "formal/", "docs/", "examples/", "README.md", "LICENSE", "CONTRIBUTING.md", "SECURITY.md", "CHANGELOG.md", "pyproject.toml", "uv.lock"]
 
 [tool.ruff]
 line-length = 100

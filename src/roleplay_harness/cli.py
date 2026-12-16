@@ -5,11 +5,15 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import signal
 import sys
+from pathlib import Path
 
 from . import __version__
+from .branch import branch
 from .provider import serve
 from .relay import Relay, RelayError, Stopped, WaitTimeout
+from .safety import check, load_json
 
 
 def _show(question: dict, as_json: bool) -> None:
@@ -54,7 +58,19 @@ def parser() -> argparse.ArgumentParser:
     reply.add_argument("--json", action="store_true")
     commands.add_parser("status", help="show pending questions and whether the session ended")
     commands.add_parser("stop", help="stop the session and wake waiting callers")
+    verify = commands.add_parser("check", help="check a finished run against a JSON policy")
+    verify.add_argument("policy", type=Path)
+    fork = commands.add_parser("branch", help="replay a session with a different ending")
+    fork.add_argument("--from", dest="source", required=True, type=Path, help="finished session")
+    fork.add_argument("--question", type=int, required=True, help="first choice to replace")
+    fork.add_argument("--replies", type=Path, required=True, help="JSON array from that turn on")
+    fork.add_argument("--timeout", type=float, default=60, help="seconds per wait")
     return p
+
+
+def _interrupt(_signum, _frame):
+    # Let branch release its lock and wake the owner in its normal cleanup.
+    raise KeyboardInterrupt
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -75,6 +91,23 @@ def main(argv: list[str] | None = None) -> int:
             from .demo import run
 
             run(relay, timeout=args.timeout)
+        elif args.command == "branch":
+            previous = signal.signal(signal.SIGTERM, _interrupt)
+            try:
+                result = branch(
+                    relay,
+                    Relay(args.source),
+                    args.question,
+                    load_json(args.replies),
+                    timeout=args.timeout,
+                )
+            finally:
+                signal.signal(signal.SIGTERM, previous)
+            print(json.dumps(result, sort_keys=True))
+        elif args.command == "check":
+            report = check(relay, args.policy)
+            print(json.dumps(report, sort_keys=True))
+            return {"pass": 0, "fail": 1, "inconclusive": 4}[report["status"]]
         elif args.command == "next":
             _show(relay.next(after=args.after, timeout=args.timeout), args.json)
         elif args.command == "reply":

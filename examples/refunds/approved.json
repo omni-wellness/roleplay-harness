@@ -1,0 +1,11 @@
+{
+  "name": "Process an approved refund exactly once",
+  "expect": {
+    "approvals": [["B-200", 120000]],
+    "balances": {"A-100": 120000, "B-200": 0},
+    "refunds": [["B-200", 120000]],
+    "outbox": [["B-200", 120000]],
+    "reviews": [],
+    "reported_status": "refund_queued"
+  }
+}

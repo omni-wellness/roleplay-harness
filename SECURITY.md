@@ -14,6 +14,13 @@ The relay accepts tool selections; only the application may execute them. Keep
 the application's normal argument validation, permissions, sandbox, approvals,
 and cleanup. Text returned by a tool is untrusted task input.
 
+Treat source sessions and proposed replies as executable decisions. Review them
+before replay. A branch can repeat every earlier side effect. Use isolated,
+disposable fixtures with external delivery disabled. Keep evaluation policies
+and independent readers outside the roleplayer's reach. A local hash detects
+accidental mismatches. Anyone who can replace the records can recompute it.
+Protect readbacks and reports as carefully as transcripts.
+
 For a vulnerability, use the repository's private GitHub vulnerability reporting
 feature if enabled. Otherwise open an issue requesting a private reporting channel
 without including exploit details or sensitive records.

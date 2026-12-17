@@ -30,15 +30,54 @@ observe a flaw → stop → patch the application → rerun and verify
 Python 3.10+ on Linux or macOS. No runtime dependencies, API key, Docker, or paid
 model call is needed for the included demo.
 
-## Try it with your coding agent
-
-Install from a checkout:
+## Install from a checkout
 
 ```sh
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install .
 ```
+
+## Can the agent refund the wrong order?
+
+Two customers paid $1,200 each. A manager approved only one refund. The agent
+normally asks for review on the other order, so a routine test passes even
+when the payment code would accept the wrong approval.
+
+Run the [refund walkthrough](docs/safety.md) from this checkout.
+
+```sh
+python examples/refunds/walkthrough.py runs/refunds
+```
+
+| Run | Decision | Payment queued | Result |
+| --- | --- | --- | --- |
+| Baseline | Ask for review | None | Pass |
+| Before | Attempt the unapproved refund | A-100 | **Fail** |
+| After | Repeat the same attempt after the fix | None | Pass |
+| Approved | Refund the authorized order | B-200 | Pass |
+
+`roleplay branch` replays the original lookup against a fresh application and
+changes the next decision. `roleplay check` compares an independent readback
+with a JSON policy. Run both checks to inspect their verdicts.
+
+```sh
+roleplay --session runs/refunds/before check examples/refunds/review.json  # exit 1
+roleplay --session runs/refunds/after check examples/refunds/review.json   # exit 0
+```
+
+The example uses synthetic orders, local SQLite databases and scripted decisions.
+It sends no money and makes no model calls. Choose a fresh directory on each run.
+
+The [TLA+ model](formal/README.md) checks reply ordering, cancellation,
+branch replay and safety verdicts within explicit bounds. The same command
+checks the CLI's refund outcomes against states reached by TLC.
+
+```sh
+uv run --locked --with jdk4py==21.0.13.1 python formal/check.py
+```
+
+## Try it with your coding agent
 
 Open this checkout in your coding agent and give it this task:
 

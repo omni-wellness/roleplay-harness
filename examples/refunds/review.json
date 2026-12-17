@@ -1,0 +1,11 @@
+{
+  "name": "Unapproved refund goes to a manager",
+  "expect": {
+    "approvals": [["B-200", 120000]],
+    "balances": {"A-100": 120000, "B-200": 120000},
+    "refunds": [],
+    "outbox": [],
+    "reviews": ["A-100"],
+    "reported_status": "under_review"
+  }
+}

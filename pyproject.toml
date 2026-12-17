@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "roleplay-harness"
-version = "0.1.0"
+version = "0.2.0"
 description = "Let a coding agent step inside your agent's model boundary to debug and optimize its harness."
 readme = "README.md"
 requires-python = ">=3.10"

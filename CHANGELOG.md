@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
 
 - Replay the beginning of a completed session with `roleplay branch` and supply
   alternative replies to a fresh application.
